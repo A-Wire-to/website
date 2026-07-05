@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 
-const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
-
 interface HeroProps {
   title: string;
   subtitle?: string;
@@ -27,12 +25,12 @@ export default function Hero({
         {(primaryButton || secondaryButton) && (
           <div className="hero-actions">
             {primaryButton && (
-              <Link to={`${BASE}${primaryButton.to}`} className="btn btn-primary btn-lg">
+              <Link to={primaryButton.to} className="btn btn-primary btn-lg">
                 {primaryButton.text} →
               </Link>
             )}
             {secondaryButton && (
-              <Link to={`${BASE}${secondaryButton.to}`} className="btn btn-secondary btn-lg">
+              <Link to={secondaryButton.to} className="btn btn-secondary btn-lg">
                 {secondaryButton.text}
               </Link>
             )}

@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 
-const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
-
 export default function Footer() {
   return (
     <footer className="footer">
@@ -20,9 +18,9 @@ export default function Footer() {
 
           <div className="footer-column">
             <h4>Product</h4>
-            <Link to={`${BASE}/features`}>Features</Link>
-            <Link to={`${BASE}/download`}>Download</Link>
-            <Link to={`${BASE}/pricing`}>Pricing</Link>
+            <Link to="/features">Features</Link>
+            <Link to="/download">Download</Link>
+            <Link to="/pricing">Pricing</Link>
           </div>
 
           <div className="footer-column">
@@ -41,7 +39,7 @@ export default function Footer() {
             >
               Documentation
             </a>
-            <Link to={`${BASE}/about`}>Contributing</Link>
+            <Link to="/about">Contributing</Link>
           </div>
 
           <div className="footer-column">

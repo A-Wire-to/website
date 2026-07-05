@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
-const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
-
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -17,7 +15,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="container">
-        <NavLink to={`${BASE}/`} className="navbar-logo">
+        <NavLink to="/" className="navbar-logo">
           <span className="logo-icon">🌐</span>
           A wire to...
         </NavLink>
@@ -26,7 +24,7 @@ export default function Navbar() {
           {links.map((link) => (
             <NavLink
               key={link.to}
-              to={`${BASE}${link.to}`}
+              to={link.to}
               end={link.to === '/'}
               className={({ isActive }) => (isActive ? 'active' : '')}
             >
@@ -49,7 +47,7 @@ export default function Navbar() {
           {links.map((link) => (
             <NavLink
               key={link.to}
-              to={`${BASE}${link.to}`}
+              to={link.to}
               end={link.to === '/'}
               className={({ isActive }) => (isActive ? 'active' : '')}
               onClick={() => setMobileOpen(false)}

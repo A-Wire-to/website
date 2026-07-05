@@ -35,6 +35,7 @@ function copyAssets() {
     mkdirSync('dist', { recursive: true });
   }
   cpSync('index.html', 'dist/index.html');
+  cpSync('index.html', 'dist/404.html');
   cpSync('public', 'dist/public', { recursive: true });
   if (existsSync('src/data')) {
     cpSync('src/data', 'dist/data', { recursive: true });

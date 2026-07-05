@@ -3,8 +3,6 @@ import Hero from '../components/Hero';
 import FeatureCard from '../components/FeatureCard';
 import releases from '../data/releases.json';
 
-const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
-
 const features = [
   {
     icon: '🤖',
@@ -37,9 +35,6 @@ const features = [
 ];
 
 export default function Home() {
-  const latest = releases.versions[releases.latest as keyof typeof releases.versions];
-  const primaryAsset = latest.assets['windows' as keyof typeof latest.assets];
-
   return (
     <>
       <Hero
@@ -110,7 +105,7 @@ export default function Home() {
           <p className="mb-32" style={{ maxWidth: 500, margin: '0 auto 32px' }}>
             Download LLE for free and start learning naturally. Available for Windows and Linux.
           </p>
-          <Link to={`${BASE}/download`} className="btn btn-primary btn-lg">
+          <Link to="/download" className="btn btn-primary btn-lg">
             Download Latest Release →
           </Link>
         </div>
