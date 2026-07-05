@@ -1,0 +1,26 @@
+{
+  "name": "lle-website",
+  "version": "1.0.0",
+  "description": "Website for the A wire to... language learning platform",
+  "private": true,
+  "scripts": {
+    "esbuild:build": "node esbuild.config.mjs --build",
+    "esbuild:watch": "node esbuild.config.mjs --watch",
+    "dev": "npm run esbuild:watch",
+    "start": "node server.js",
+    "build": "npm run esbuild:build"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.27.3",
+    "esbuild-sass-plugin": "^3.0.0",
+    "typescript": "^5.6.3"
+  }
+}

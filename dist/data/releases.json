@@ -1,0 +1,29 @@
+{
+  "latest": "v6",
+  "versions": {
+    "v6": {
+      "name": "Release v6",
+      "date": "2026-07-04",
+      "assets": {
+        "windows": {
+          "label": "Windows (EXE)",
+          "url": "https://github.com/A-Wire-to/installer/releases/download/v6/Language.Learning.Environment.Setup.1.0.0.exe",
+          "filename": "Language.Learning.Environment.Setup.1.0.0.exe",
+          "size": "84 MB"
+        },
+        "linux-x64": {
+          "label": "Linux x64 (ZIP)",
+          "url": "https://github.com/A-Wire-to/installer/releases/download/v6/lle-installer-1.0.0.zip",
+          "filename": "lle-installer-1.0.0.zip",
+          "size": "107 MB"
+        },
+        "linux-arm64": {
+          "label": "Linux ARM64 (ZIP)",
+          "url": "https://github.com/A-Wire-to/installer/releases/download/v6/lle-installer-1.0.0-arm64.zip",
+          "filename": "lle-installer-1.0.0-arm64.zip",
+          "size": "107 MB"
+        }
+      }
+    }
+  }
+}
