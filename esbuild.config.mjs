@@ -1,11 +1,11 @@
 import { context, build } from 'esbuild';
 import { sassPlugin } from 'esbuild-sass-plugin';
-import { cpSync, existsSync, mkdirSync } from 'fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { argv } from 'process';
 
 const isWatch = argv.includes('--watch');
 
-const BUILD_PATH = '/A-Wire-to/website/';
+const BUILD_PATH = '/website';
 const baseDefine = isWatch ? '"/"' : `"${BUILD_PATH}"`;
 
 const buildOptions = {
@@ -34,8 +34,17 @@ function copyAssets() {
   if (!existsSync('dist')) {
     mkdirSync('dist', { recursive: true });
   }
-  cpSync('index.html', 'dist/index.html');
-  cpSync('index.html', 'dist/404.html');
+
+  // Inject base path into asset references
+  const html = readFileSync('index.html', 'utf-8');
+  const basePath = isWatch ? '/' : `${BUILD_PATH}/`;
+  const processed = html
+    .replace(/href="\/app\.css"/, `href="${basePath}app.css"`)
+    .replace(/src="\/app\.js"/, `src="${basePath}app.js"`);
+
+  writeFileSync('dist/index.html', processed);
+  writeFileSync('dist/404.html', processed);
+
   cpSync('public', 'dist/public', { recursive: true });
   if (existsSync('src/data')) {
     cpSync('src/data', 'dist/data', { recursive: true });
